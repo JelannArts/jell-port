@@ -91,7 +91,6 @@ a{color:inherit;text-decoration:none}
 button,input,textarea,select{font-family:inherit}
 button,a,.btn-primary,.btn-ghost{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;letter-spacing:-0.02em;line-height:1.05}
-h1 em,h2 em{font-style:italic;font-weight:500}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip-link{position:fixed;left:12px;top:-64px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;font-size:14px}
@@ -99,7 +98,7 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
 
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(12,13,11,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:var(--header-h);max-width:1120px;margin:0 auto;padding:0 28px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-mark{height:28px;width:auto;flex-shrink:0}
@@ -120,15 +119,14 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rg
 .nav-end{display:none}
 
 .hero{padding:56px 0 28px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero-cluster{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center;justify-items:center}
+.hero-cluster img{width:100%;height:auto;max-height:180px;object-fit:contain}
+.hero-cluster .hc-a{grid-column:1 / -1;width:86%;max-height:230px}
 .kicker{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(36px,5vw,58px);max-width:14ch}
+.hero h1{font-size:clamp(40px,5.4vw,64px);max-width:12ch}
 .hero-lead{margin-top:18px;max-width:38ch;color:var(--ink-soft);font-size:17px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-stage{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px}
-.hero-stage img{width:min(100%,540px);max-height:320px;object-fit:contain}
-.hero-caption{margin-top:16px;display:flex;gap:10px;align-items:baseline;color:var(--ink-soft);font-size:14px}
-.hero-caption b{color:var(--ink);font-weight:600}
 
 .section{padding-top:72px;padding-bottom:72px}
 .section-label{font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
@@ -139,18 +137,15 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rg
 #about{padding-top:36px;padding-bottom:12px}
 #about .section-head{max-width:68ch}
 
-.work-list{display:flex;flex-direction:column}
-.work-row{border-top:1px solid var(--line)}
-.work-row:last-child{border-bottom:1px solid var(--line)}
-.work-link{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;width:100%;padding:28px 0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
-.work-row:nth-child(even) .work-link{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.work-row:nth-child(even) .work-stage{order:2}
-.work-stage{display:flex;align-items:center;justify-content:center;min-height:240px;padding:12px}
-.work-stage img{max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain}
-.work-copy{max-width:36ch}
-.work-title{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:500;letter-spacing:-0.02em}
-.work-cat{display:block;margin-top:8px;font-size:14px;color:var(--ink-soft)}
-.work-desc{display:block;margin-top:12px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+.work-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.work-row{border:0}
+.work-link{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.work-stage{display:flex;align-items:center;justify-content:center;min-height:210px;padding:8px 4px}
+.work-stage img{max-width:100%;max-height:190px;width:auto;height:auto;object-fit:contain}
+.work-copy{max-width:none}
+.work-title{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:500;letter-spacing:-0.02em}
+.work-cat{display:none}
+.work-desc{display:none}
 .work-link:hover .work-title,.work-link:focus-visible .work-title{color:var(--accent)}
 .ns-list{list-style:none;display:flex;flex-wrap:wrap;gap:20px;padding:24px 0}
 .ns-list li{display:flex;flex-direction:column;gap:8px;width:160px;font-weight:600}
@@ -314,7 +309,7 @@ footer{padding:36px 0 32px;border-top:1px solid var(--line);margin-top:24px}
 
 @media(max-width:980px){
   .hero-grid{grid-template-columns:1fr}
-  .hero-stage{min-height:240px;order:-1}
+  .hero-cluster{min-height:280px;margin-top:8px}
   .studio-row{gap:22px}
   .price-grid,.process-row{grid-template-columns:1fr}
   .navlinks a{display:none}
@@ -325,11 +320,10 @@ footer{padding:36px 0 32px;border-top:1px solid var(--line);margin-top:24px}
   .navlinks.open{display:flex}
   .navlinks a{display:block;padding:12px 4px}
   .navlinks .nav-cta{margin-top:8px}
-  .work-link,.work-row:nth-child(even) .work-link{grid-template-columns:1fr;gap:8px}
-  .work-row:nth-child(even) .work-stage{order:0}
-  .work-stage{min-height:180px}
-  .work-stage img{max-height:200px}
-  .work-title{font-size:26px}
+  .work-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  .work-stage{min-height:150px}
+  .work-stage img{max-height:150px}
+  .work-title{font-size:18px}
 }
 @media(max-width:700px){
   :root{--header-h:64px}
@@ -395,29 +389,22 @@ footer{padding:36px 0 32px;border-top:1px solid var(--line);margin-top:24px}
           <button class="btn-ghost" type="button" onclick="openQuote()">Get a quote</button>
         </div>
       </div>
-      <figure class="hero-stage">
-        <img src="hyper-district.webp" alt="Hyper District: Cartoony style logo design" width="720" height="400" fetchpriority="high" decoding="async">
-        <figcaption class="hero-caption"><b>Hyper District</b><span>Cartoony style logo design</span></figcaption>
-      </figure>
+      <div class="hero-cluster" aria-hidden="true">
+        <img class="hc-a" src="hyper-district.webp" alt="" width="700" height="390" fetchpriority="high" decoding="async">
+        <img class="hc-b" src="scourge.webp" alt="" width="700" height="389" decoding="async">
+        <img class="hc-c" src="anime-warfare.webp" alt="" width="700" height="390" decoding="async">
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="about" class="wrap section">
-  <div class="section-head">
-    <div class="section-label">About</div>
-    <h2>Welcome to <em>Jelann Arts.</em></h2>
-    <p>I design logos for games, mostly Roblox titles, for solo developers and small studios. Prices are fixed and the process is simple. Every logo is built to read instantly, even at thumbnail size, and give your game its own identity.</p>
   </div>
 </section>
 
 <section id="work" class="wrap section">
   <div class="section-head">
     <div class="section-label">A selection of</div>
-    <h2>Recent <em>projects.</em></h2>
+    <h2>Recent projects.</h2>
   </div>
   <div class="work-list" id="projGrid"></div>
-  <noscript><ul class="ns-list"><li><img src="hyper-district.webp" alt="Hyper District: Cartoony style logo design" width="160" loading="lazy"><span>Hyper District</span></li><li><img src="lets-go-camping.webp" alt="Let&#x27;s Go Camping!: Cartoony style logo design" width="160" loading="lazy"><span>Let&#x27;s Go Camping!</span></li><li><img src="poke haven logo.webp" alt="Poke Haven: Cartoony style logo design" width="160" loading="lazy"><span>Poke Haven</span></li><li><img src="wheelie-district.webp" alt="Wheelie District: Cartoony style logo design" width="160" loading="lazy"><span>Wheelie District</span></li><li><img src="fun-simulators-to-play.webp" alt="Fun Simulators To Play: Semi-realism style logo design" width="160" loading="lazy"><span>Fun Simulators To Play</span></li><li><img src="scourge.webp" alt="Scourge: Grunge style logo design" width="160" loading="lazy"><span>Scourge</span></li><li><img src="anime-shadow.webp" alt="Anime Shadow: Anime style logo design" width="160" loading="lazy"><span>Anime Shadow</span></li><li><img src="moken.webp" alt="Moken: Anime style logo design" width="160" loading="lazy"><span>Moken</span></li><li><img src="anime-warfare.webp" alt="Anime Warfare: Anime style logo design" width="160" loading="lazy"><span>Anime Warfare</span></li></ul></noscript>
+  <noscript><ul class="ns-list"><li><img src="cheer legends redesign.webp" alt="Cheer Legends" width="160" loading="lazy"><span>Cheer Legends</span></li><li><img src="comic clash final logo.webp" alt="Comic Clash" width="160" loading="lazy"><span>Comic Clash</span></li><li><img src="flak defense logo.webp" alt="Flak Defense" width="160" loading="lazy"><span>Flak Defense</span></li><li><img src="hyper-district.webp" alt="Hyper District: Cartoony style logo design" width="160" loading="lazy"><span>Hyper District</span></li><li><img src="lets-go-camping.webp" alt="Let&#x27;s Go Camping!: Cartoony style logo design" width="160" loading="lazy"><span>Let&#x27;s Go Camping!</span></li><li><img src="poke haven logo.webp" alt="Poke Haven: Cartoony style logo design" width="160" loading="lazy"><span>Poke Haven</span></li><li><img src="wheelie-district.webp" alt="Wheelie District: Cartoony style logo design" width="160" loading="lazy"><span>Wheelie District</span></li><li><img src="fun-simulators-to-play.webp" alt="Fun Simulators To Play: Semi-realism style logo design" width="160" loading="lazy"><span>Fun Simulators To Play</span></li><li><img src="scourge.webp" alt="Scourge: Grunge style logo design" width="160" loading="lazy"><span>Scourge</span></li><li><img src="anime-shadow.webp" alt="Anime Shadow: Anime style logo design" width="160" loading="lazy"><span>Anime Shadow</span></li><li><img src="moken.webp" alt="Moken: Anime style logo design" width="160" loading="lazy"><span>Moken</span></li><li><img src="anime-warfare.webp" alt="Anime Warfare: Anime style logo design" width="160" loading="lazy"><span>Anime Warfare</span></li></ul></noscript>
 </section>
 
 <section id="studios" class="wrap studios" aria-label="Studios worked with">
@@ -433,10 +420,18 @@ footer{padding:36px 0 32px;border-top:1px solid var(--line);margin-top:24px}
   </div>
 </section>
 
+<section id="about" class="wrap section">
+  <div class="section-head">
+    <div class="section-label">About</div>
+    <h2>Welcome to Jelann Arts.</h2>
+    <p>I design logos for games, mostly Roblox titles, for solo developers and small studios. Prices are fixed and the process is simple. Every logo is built to read instantly, even at thumbnail size, and give your game its own identity.</p>
+  </div>
+</section>
+
 <section id="process" class="wrap section">
   <div class="section-head">
     <div class="section-label">Process</div>
-    <h2>From brief to <em>delivery.</em></h2>
+    <h2>From brief to delivery.</h2>
   </div>
   <div class="process-row">
     <div class="process-step"><span class="ps-num">01</span><h3>Brief</h3><p>Tell me about your game, its theme, and what you need.</p></div>
@@ -448,7 +443,7 @@ footer{padding:36px 0 32px;border-top:1px solid var(--line);margin-top:24px}
 <section id="pricing" class="wrap section">
   <div class="section-head">
     <div class="section-label">Pricing</div>
-    <h2>Three ways to <em>work together.</em></h2>
+    <h2>Three ways to work together.</h2>
     <p>Fixed prices and clear revisions, so you know the cost up front. Pick the package that fits your budget.</p>
   </div>
   <div class="price-grid">
@@ -789,6 +784,12 @@ footer{padding:36px 0 32px;border-top:1px solid var(--line);margin-top:24px}
 <script>
 const BG_IMG = "site-bg.jpg";
 const projects = [
+{title:"Cheer Legends", cat:"", img:"cheer legends redesign.webp",
+  desc:"", bgPos:"center", overlay:0.25},
+{title:"Comic Clash", cat:"", img:"comic clash final logo.webp",
+  desc:"", bgPos:"center", overlay:0.25},
+{title:"Flak Defense", cat:"", img:"flak defense logo.webp",
+  desc:"", bgPos:"center", overlay:0.25},
 {title:"Hyper District", cat:"Cartoony style logo design", img:"hyper-district.webp",
   desc:"A high-energy graffiti-style wordmark for an arcade title. Chunky layered lettering and a bold color shift give it instant shelf presence.", bgPos:"center 30%", overlay:0.3},
 {title:"Let's Go Camping!", cat:"Cartoony style logo design", img:"lets-go-camping.webp",
@@ -815,7 +816,7 @@ if(projGrid){
   projGrid.innerHTML=projects.map((p,i)=>{
     const nm=p.title.replace(/"/g,'&quot;');
     const desc=(p.desc||'').replace(/</g,'&lt;');
-    return '<article class="work-row"><button type="button" class="work-link" onclick="openCase('+i+')" aria-label="'+nm+', '+p.cat+'"><span class="work-stage"><img src="'+p.img+'" alt="'+nm+': '+p.cat+'" loading="lazy" decoding="async"></span><span class="work-copy"><span class="work-title">'+p.title+'</span><span class="work-cat">'+p.cat+'</span><span class="work-desc">'+desc+'</span></span></button></article>';
+    return '<article class="work-row"><button type="button" class="work-link" onclick="openCase('+i+')" aria-label="'+nm+'"><span class="work-stage"><img src="'+p.img+'" alt="'+nm+'" loading="lazy" decoding="async"></span><span class="work-copy"><span class="work-title">'+p.title+'</span></span></button></article>';
   }).join('');
 }
 
@@ -859,14 +860,16 @@ function renderViewer(){
   viewerStage.style.backgroundPosition=p.bgPos||'center';
   document.getElementById('viewerDarken').style.opacity=p.overlay!=null?p.overlay:0.25;
   document.getElementById('viewerLogo').src=p.img;
-  document.getElementById('viewerLogo').alt=p.title+': '+p.cat;
+  document.getElementById('viewerLogo').alt=p.cat?p.title+': '+p.cat:p.title;
   const vl=document.getElementById('viewerLogo');vl.classList.remove('swap');void vl.offsetWidth;vl.classList.add('swap');
   document.getElementById('viewerName').textContent=p.title;
-  document.getElementById('viewerCat').textContent=p.cat;
+  document.getElementById('viewerCat').textContent=p.cat||'';
+  document.getElementById('viewerCat').style.display=p.cat?'':'none';
   document.getElementById('cdProject').textContent=p.title;
-  document.getElementById('cdStyle').textContent=p.cat;
+  document.getElementById('cdStyle').textContent=p.cat||'';
+  document.getElementById('cdStyle').parentElement.style.display=p.cat?'':'none';
   const d=document.getElementById('cdDesc'); d.textContent=p.desc||''; d.previousElementSibling.style.display=d.style.display=p.desc?'':'none';
-  document.getElementById('cdMore').innerHTML=projects.map((q,k)=>k===currentIndex?'':`<button type="button" onclick="openCase(${k})" aria-label="${q.title.replace(/"/g,'&quot;')}"><img src="${q.img}" alt="${q.title.replace(/&quot;/g,'')}: ${q.cat}" loading="lazy"></button>`).join('');
+  document.getElementById('cdMore').innerHTML=projects.map((q,k)=>k===currentIndex?'':`<button type="button" onclick="openCase(${k})" aria-label="${q.title.replace(/"/g,'&quot;')}"><img src="${q.img}" alt="${q.title.replace(/&quot;/g,'')}${q.cat?': '+q.cat:''}" loading="lazy"></button>`).join('');
   caseOverlay.scrollTop=0;
 }
 function navCase(dir){
