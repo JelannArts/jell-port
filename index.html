@@ -121,10 +121,19 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:va
 .work-link{display:flex;flex-direction:column;gap:24px;width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .work-stage{display:flex;align-items:center;justify-content:center;height:218px}
 .work-stage img{width:100%;height:100%;object-fit:contain;padding:0 8px}
-.work-copy{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d5d8de}
-.work-copy::before{content:"";width:2px;height:16px;background:var(--accent);transform:skewX(-20deg);margin:0 8px 0 6px;flex-shrink:0}
+.work-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d5d8de}
+.work-copy-main{display:flex;align-items:center;gap:10px}
+.work-copy-main::before{content:"";width:2px;height:16px;background:var(--accent);transform:skewX(-20deg);margin:0 8px 0 6px;flex-shrink:0}
 .work-num{font-size:13px;color:var(--ink-soft)}
+.work-cat{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink-soft);padding-left:24px}
 .work-link:hover .work-title{color:var(--accent)}
+.studios{padding:8px 0 56px}
+.studios-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:22px}
+.studio-row{display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-end}
+.studio-card{display:flex;flex-direction:column;align-items:center;gap:10px;width:120px}
+.studio-card .logo-box{height:64px;width:100%;display:flex;align-items:center;justify-content:center}
+.studio-card img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain;opacity:.88}
+.studio-card .nm{font-size:12px;color:var(--ink-soft);text-align:center;line-height:1.3}
 .ns-list{list-style:none;display:flex;flex-wrap:wrap;gap:20px;padding:24px 0}
 .ns-list li{display:flex;flex-direction:column;gap:8px;width:160px}
 .pricing{padding-bottom:24px}
@@ -138,14 +147,25 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:va
 .price-card li svg{flex-shrink:0;margin-top:2px}
 .price-card li.no{color:#7d838e}
 .contact{padding-bottom:40px}
-.quote-band{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px 0}
+.quote-band{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px 0 24px}
 .quote-band h3{font-size:clamp(28px,4vw,40px)}
 .quote-band p{color:var(--ink-soft);margin-top:10px}
+.contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:8px}
+.contact-card{border:1px solid var(--line);border-radius:6px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;min-height:148px}
+.contact-card h3{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.contact-card p,.contact-card .contact-value{font-size:16px;color:var(--ink);line-height:1.4}
+.contact-card .btn-primary,.contact-card .btn-ghost{align-self:flex-start;margin-top:auto}
+.contact-card a.contact-value{border-bottom:1px solid #3a404a;padding-bottom:2px;width:fit-content}
+.contact-card a.contact-value:hover{border-color:var(--accent);color:var(--accent)}
+.discord-copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.discord-name{font-weight:600;letter-spacing:.02em}
 footer{padding:32px 0;border-top:1px solid var(--line)}
 .foot-inner{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
 .foot-brand{display:flex;align-items:center;gap:8px}
 .foot-social{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .foot-discord,.foot-x{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.foot-discord{padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.foot-discord strong{font-size:14px;letter-spacing:.02em;color:var(--ink)}
 .foot-x:hover{color:var(--accent)}
 .foot-legal{display:flex;gap:16px;flex-wrap:wrap}
 .foot-legal a{text-decoration:underline;text-underline-offset:3px}
@@ -264,6 +284,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 }
 @media(max-width:860px){
   .price-grid{grid-template-columns:1fr;max-width:520px}
+  .contact-cards{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   :root{--header-h:72px}
@@ -282,9 +303,13 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .work-list{gap:24px 12px}
   .work-stage{height:140px}
   .work-link{gap:14px}
-  .work-copy{font-size:11px;gap:6px;letter-spacing:.05em}
-  .work-copy::before{margin:0 2px}
+  .work-copy{font-size:11px;gap:4px;letter-spacing:.05em}
+  .work-copy-main{gap:6px}
+  .work-copy-main::before{margin:0 2px}
+  .work-cat{font-size:11px;padding-left:16px}
   .work-num{font-size:11px}
+  .studio-row{gap:22px}
+  .studio-card{width:calc(50% - 18px)}
   .quote-band{flex-direction:column;align-items:flex-start}
   .cd-grid{grid-template-columns:1fr;gap:12px}
   .pkg-pick{flex-direction:column}
@@ -339,7 +364,20 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 <section id="work" class="wrap work">
   <div class="work-head"><h2>Portfolio</h2><span>Selected logos</span></div>
   <div class="work-list" id="projGrid"></div>
-  <noscript><ul class="ns-list"><li><img src="hyper-district.webp" alt="Hyper District" width="160" loading="lazy"><span>Hyper District</span></li><li><img src="lets-go-camping.webp" alt="Let's Go Camping!" width="160" loading="lazy"><span>Let's Go Camping!</span></li><li><img src="poke haven logo.webp" alt="Poke Haven" width="160" loading="lazy"><span>Poke Haven</span></li><li><img src="wheelie-district.webp" alt="Wheelie District" width="160" loading="lazy"><span>Wheelie District</span></li><li><img src="fun-simulators-to-play.webp" alt="Fun Simulators To Play" width="160" loading="lazy"><span>Fun Simulators To Play</span></li><li><img src="scourge.webp" alt="Scourge" width="160" loading="lazy"><span>Scourge</span></li><li><img src="cheer legends redesign.webp" alt="Cheer Legends" width="160" loading="lazy"><span>Cheer Legends</span></li><li><img src="flak defense logo.webp" alt="Flak Defense" width="160" loading="lazy"><span>Flak Defense</span></li></ul></noscript>
+  <noscript><ul class="ns-list"><li><img src="hyper-district.webp" alt="Hyper District" width="160" loading="lazy"><span>Hyper District</span></li><li><img src="lets-go-camping.webp" alt="Let's Go Camping!" width="160" loading="lazy"><span>Let's Go Camping!</span></li><li><img src="poke haven logo.webp" alt="Poke Haven" width="160" loading="lazy"><span>Poke Haven</span></li><li><img src="wheelie-district.webp" alt="Wheelie District" width="160" loading="lazy"><span>Wheelie District</span></li><li><img src="fun-simulators-to-play.webp" alt="Fun Simulators To Play" width="160" loading="lazy"><span>Fun Simulators To Play</span></li><li><img src="scourge.webp" alt="Scourge" width="160" loading="lazy"><span>Scourge</span></li><li><img src="cheer legends redesign.webp" alt="Cheer Legends" width="160" loading="lazy"><span>Cheer Legends</span></li><li><img src="flak defense logo.webp" alt="Flak Defense" width="160" loading="lazy"><span>Flak Defense</span></li><li><img src="comic clash final logo.webp" alt="Comic Clash" width="160" loading="lazy"><span>Comic Clash</span></li><li><img src="anime-shadow.webp" alt="Anime Shadow" width="160" loading="lazy"><span>Anime Shadow</span></li><li><img src="moken.webp" alt="Moken" width="160" loading="lazy"><span>Moken</span></li><li><img src="anime-warfare.webp" alt="Anime Warfare" width="160" loading="lazy"><span>Anime Warfare</span></li></ul></noscript>
+</section>
+
+<section id="studios" class="wrap studios" aria-label="Studios worked with">
+  <div class="studios-label">Logos delivered for</div>
+  <div class="studio-row">
+    <div class="studio-card"><div class="logo-box"><img src="studio-baobab.webp" alt="Fun Simulators To Play logo, designed for Baobab Studios" loading="lazy"></div><div class="nm">Baobab Studios</div></div>
+    <div class="studio-card"><div class="logo-box"><img src="studio-starx.webp" alt="StarX logo, designed for StarX" loading="lazy"></div><div class="nm">StarX</div></div>
+    <div class="studio-card"><div class="logo-box"><img src="studio-polycore.webp" alt="Flip A Boat! logo, designed for PolyCore Games" loading="lazy"></div><div class="nm">PolyCore Games</div></div>
+    <div class="studio-card"><div class="logo-box"><img src="studio-gamebreakers.webp" alt="Ravo's RNG logo, designed for GameBreakers Studios" loading="lazy"></div><div class="nm">GameBreakers Studios</div></div>
+    <div class="studio-card"><div class="logo-box"><img src="studio-arch.webp" alt="Z Piece logo, designed for Arch Studios" loading="lazy"></div><div class="nm">Arch Studios</div></div>
+    <div class="studio-card"><div class="logo-box"><img src="studio-clariyu.webp" alt="Let's Go Camping! logo, designed for Clariyu" loading="lazy"></div><div class="nm">Clariyu</div></div>
+    <div class="studio-card"><div class="logo-box"><img src="studio-wheelie-district.webp" alt="Wheelie District logo, designed for Wheelie District Studios" loading="lazy"></div><div class="nm">Wheelie District Studios</div></div>
+  </div>
 </section>
 
 <section id="pricing" class="wrap pricing">
@@ -394,6 +432,26 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
     </div>
     <button class="btn-primary" type="button" onclick="openQuote()">Get a quote</button>
   </div>
+  <div class="contact-cards">
+    <article class="contact-card">
+      <h3>Quote</h3>
+      <p>Tell me about the game and I’ll follow up with a quote.</p>
+      <button class="btn-primary" type="button" onclick="openQuote()">Get a quote</button>
+    </article>
+    <article class="contact-card">
+      <h3>Discord</h3>
+      <p>DM me on Discord.</p>
+      <div class="discord-copy">
+        <span class="discord-name" id="contactDiscordName">jelann_arts</span>
+        <button class="btn-ghost" type="button" id="copyDiscordBtn" onclick="copyDiscord()">Copy</button>
+      </div>
+    </article>
+    <article class="contact-card">
+      <h3>X</h3>
+      <p>Find me on X.</p>
+      <a class="contact-value" href="https://x.com/JelannRBLX" target="_blank" rel="noopener noreferrer">@JelannRBLX</a>
+    </article>
+  </div>
 </section>
 </main>
 
@@ -411,7 +469,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
     <div class="foot-social">
       <div class="foot-discord">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 5.5A17 17 0 0016 4l-.4.9a15 15 0 00-7.2 0L8 4a17 17 0 00-4 1.5C1.5 9 1 12.3 1.2 15.6A17 17 0 006 18l.9-1.4a10 10 0 01-1.6-.8l.4-.3a12 12 0 0012.6 0l.4.3c-.5.3-1 .6-1.6.8L18 18a17 17 0 004.8-2.4c.3-3.9-.7-7.1-2.8-10.1zM9 14c-.8 0-1.5-.8-1.5-1.8S8.2 10.5 9 10.5s1.5.8 1.5 1.7S9.8 14 9 14zm6 0c-.8 0-1.5-.8-1.5-1.8s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.8-1.5 1.8z"/></svg>
-        DM me on Discord: jelann_arts
+        Discord: <strong>jelann_arts</strong>
       </div>
       <a class="foot-x" href="https://x.com/JelannRBLX" target="_blank" rel="noopener noreferrer" aria-label="Jelann on X (Twitter), opens in a new tab">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
@@ -688,7 +746,15 @@ const projects = [
 {title:"Cheer Legends", cat:"", img:"cheer legends redesign.webp",
   desc:"", bgPos:"center", overlay:0.25},
 {title:"Flak Defense", cat:"", img:"flak defense logo.webp",
-  desc:"", bgPos:"center", overlay:0.25}
+  desc:"", bgPos:"center", overlay:0.25},
+{title:"Comic Clash", cat:"", img:"comic clash final logo.webp",
+  desc:"", bgPos:"center", overlay:0.25},
+{title:"Anime Shadow", cat:"Anime style logo design", img:"anime-shadow.webp",
+  desc:"A punchy two-tone wordmark for an anime-styled action game. Bold diagonal shear and a hot color pair give it strong shelf contrast.", bgPos:"center 25%", overlay:0.25},
+{title:"Moken", cat:"Anime style logo design", img:"moken.webp",
+  desc:"A glitch-inspired anime wordmark built around chain and blade motifs. Chromatic split effects add tension without losing legibility.", bgPos:"left 55%", overlay:0.32},
+{title:"Anime Warfare", cat:"Anime style logo design", img:"anime-warfare.webp",
+  desc:"A flame-lit anime crossover logo referencing genre iconography. Built to hold up as a bold thumbnail at very small sizes.", bgPos:"right 50%", overlay:0.24}
 ];
 
 
@@ -697,7 +763,8 @@ if(projGrid){
   projGrid.innerHTML=projects.map((p,i)=>{
     const nm=p.title.replace(/"/g,'&quot;');
     const desc=(p.desc||'').replace(/</g,'&lt;');
-    return '<article><button type="button" class="work-link" onclick="openCase('+i+')"><span class="work-stage"><img src="'+p.img+'" alt="" loading="'+(i<4?'eager':'lazy')+'" decoding="async"></span><span class="work-copy"><span class="work-num">'+String(i+1).padStart(2,'0')+'</span><span class="work-title">'+p.title+'</span></span></button></article>';
+    const cat=p.cat?'<span class="work-cat">'+p.cat.replace(/</g,'&lt;')+'</span>':'';
+    return '<article><button type="button" class="work-link" onclick="openCase('+i+')"><span class="work-stage"><img src="'+p.img+'" alt="" loading="'+(i<4?'eager':'lazy')+'" decoding="async"></span><span class="work-copy"><span class="work-copy-main"><span class="work-num">'+String(i+1).padStart(2,'0')+'</span><span class="work-title">'+p.title+'</span></span>'+cat+'</span></button></article>';
   }).join('');
 }
 
@@ -1034,6 +1101,13 @@ async function copyUsername(){
   btn.textContent=ok?'Copied ✓':'Copy failed'; announce(ok?'Username copied':'Copy failed');
   setTimeout(()=>{ btn.textContent='Copy username'; },1600);
 }
+async function copyDiscord(){
+  const ok=await copyText('jelann_arts');
+  const btn=document.getElementById('copyDiscordBtn');
+  if(btn){ btn.textContent=ok?'Copied':'Copy failed'; }
+  announce(ok?'Discord username copied':'Copy failed');
+  setTimeout(()=>{ if(btn) btn.textContent='Copy'; },1600);
+}
 async function copyRequest(){
   const idea = document.getElementById('idea')?.value || '-';
   const refs = document.getElementById('refs')?.value || '-';
@@ -1124,7 +1198,7 @@ updateSteps();
   var links=[].slice.call(document.querySelectorAll('.navlinks a[href^="#"]'));
   if(!links.length) return;
   /* section id -> nav href it belongs to (studios sits under Projects, contact under Pricing) */
-  var map={hero:'',work:'#work',pricing:'#pricing',contact:'#contact'};
+  var map={hero:'',work:'#work',studios:'#work',pricing:'#pricing',contact:'#contact'};
   var secs=Object.keys(map).map(function(id){return document.getElementById(id);}).filter(Boolean);
   var current=null, ticking=false;
   function set(href){
