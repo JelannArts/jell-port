@@ -121,11 +121,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:va
 .work-link{display:flex;flex-direction:column;gap:24px;width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .work-stage{display:flex;align-items:center;justify-content:center;height:218px}
 .work-stage img{width:100%;height:100%;object-fit:contain;padding:0 8px}
-.work-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d5d8de}
-.work-copy-main{display:flex;align-items:center;gap:10px}
-.work-copy-main::before{content:"";width:2px;height:16px;background:var(--accent);transform:skewX(-20deg);margin:0 8px 0 6px;flex-shrink:0}
+.work-copy{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d5d8de}
+.work-copy::before{content:"";width:2px;height:16px;background:var(--accent);transform:skewX(-20deg);margin:0 8px 0 6px;flex-shrink:0}
 .work-num{font-size:13px;color:var(--ink-soft)}
-.work-cat{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink-soft);padding-left:24px}
 .work-link:hover .work-title{color:var(--accent)}
 .studios{padding:8px 0 56px}
 .studios-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:22px}
@@ -303,10 +301,8 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .work-list{gap:24px 12px}
   .work-stage{height:140px}
   .work-link{gap:14px}
-  .work-copy{font-size:11px;gap:4px;letter-spacing:.05em}
-  .work-copy-main{gap:6px}
-  .work-copy-main::before{margin:0 2px}
-  .work-cat{font-size:11px;padding-left:16px}
+  .work-copy{font-size:11px;gap:6px;letter-spacing:.05em}
+  .work-copy::before{margin:0 2px}
   .work-num{font-size:11px}
   .studio-row{gap:22px}
   .studio-card{width:calc(50% - 18px)}
@@ -763,8 +759,7 @@ if(projGrid){
   projGrid.innerHTML=projects.map((p,i)=>{
     const nm=p.title.replace(/"/g,'&quot;');
     const desc=(p.desc||'').replace(/</g,'&lt;');
-    const cat=p.cat?'<span class="work-cat">'+p.cat.replace(/</g,'&lt;')+'</span>':'';
-    return '<article><button type="button" class="work-link" onclick="openCase('+i+')"><span class="work-stage"><img src="'+p.img+'" alt="" loading="'+(i<4?'eager':'lazy')+'" decoding="async"></span><span class="work-copy"><span class="work-copy-main"><span class="work-num">'+String(i+1).padStart(2,'0')+'</span><span class="work-title">'+p.title+'</span></span>'+cat+'</span></button></article>';
+    return '<article><button type="button" class="work-link" onclick="openCase('+i+')"><span class="work-stage"><img src="'+p.img+'" alt="" loading="'+(i<4?'eager':'lazy')+'" decoding="async"></span><span class="work-copy"><span class="work-num">'+String(i+1).padStart(2,'0')+'</span><span class="work-title">'+p.title+'</span></span></button></article>';
   }).join('');
 }
 
