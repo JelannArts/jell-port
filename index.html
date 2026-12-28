@@ -47,21 +47,21 @@
    "name": "Starter logo package",
    "price": "65",
    "priceCurrency": "USD",
-   "description": "Simpler design, faster turnaround, for those wanting a placeholder, PNG delivery."
+   "description": "PNG (SVG if possible), faster turnaround. Project files and 2D wordmark not included."
   },
   {
    "@type": "Offer",
    "name": "Standard logo package",
    "price": "90",
    "priceCurrency": "USD",
-   "description": "More finished design, for a game that needs a proper logo, PNG plus one-color version, 1 color variation, about 5-7 day turnaround."
+   "description": "PNG (SVG if possible), 2D wordmark, about 5-7 day turnaround. Project files not included."
   },
   {
    "@type": "Offer",
    "name": "Professional logo package",
    "price": "150",
    "priceCurrency": "USD",
-   "description": "Most detailed design, made to help the project stand out, project files, PNG delivery, 2D wordmark, 3-5 day turnaround."
+   "description": "PNG (SVG if possible), project files, 2D wordmark, 3-5 day turnaround."
   }
  ]
 }
@@ -135,17 +135,17 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:va
 .ns-list{list-style:none;display:flex;flex-wrap:wrap;gap:20px;padding:24px 0}
 .ns-list li{display:flex;flex-direction:column;gap:8px;width:160px}
 .pricing{padding-bottom:48px}
-.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;align-items:stretch}
-.price-card{padding:8px 36px 4px 0;display:flex;flex-direction:column;background:transparent;border:0;border-radius:0;box-shadow:none;min-height:100%}
-.price-card + .price-card{padding-left:36px;border-left:1px solid #2A3038}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:0;margin-top:36px;max-width:860px;align-items:stretch}
+.price-card{padding:8px 24px 4px 0;display:grid;grid-template-rows:subgrid;grid-row:span 4;background:transparent;border:0;border-radius:0;box-shadow:none;min-height:100%}
+.price-card + .price-card{padding-left:24px;border-left:1px solid #2A3038}
 .price-card h3{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .price-amt{font-size:56px;line-height:.95;letter-spacing:-0.045em;margin-top:14px;color:var(--ink)}
-.price-card ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:11px;flex:1}
-.price-card li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:#C5C9D1;line-height:1.45}
+.price-card ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:11px}
+.price-card li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:#C5C9D1;line-height:1.45;min-height:1.45em}
 .price-card li svg{flex-shrink:0;margin-top:4px;color:var(--accent);opacity:.9}
 .price-card li.no{color:#7d838e}
 .price-card li.no svg{color:#7d838e}
-.price-quote{align-self:flex-start;margin-top:26px;border:0;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer}
+.price-quote{align-self:flex-start;justify-self:start;margin-top:26px;border:0;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer}
 .price-quote:hover{background:#dfe3ea}
 .contact{padding-bottom:40px}
 .quote-band{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px 0 22px}
@@ -282,8 +282,8 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .work-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
-  .price-grid{grid-template-columns:1fr;max-width:none}
-  .price-card{padding:26px 0}
+  .price-grid{grid-template-columns:1fr;grid-template-rows:none;max-width:none}
+  .price-card{display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;padding:26px 0}
   .price-card + .price-card{padding-left:0;border-left:0;border-top:1px solid #2A3038}
   .price-amt{font-size:48px}
 }
@@ -386,10 +386,10 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
       <h3>Starter</h3>
       <p class="price-amt">$65</p>
       <ul>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>Simpler design</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>Faster turnaround</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>For those wanting a placeholder</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>PNG delivery</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>PNG (SVG if possible)</span></li>
+        <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg><span>Project files</span><span class="sr">Not included</span></li>
+        <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg><span>2D wordmark</span><span class="sr">Not included</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: Faster turnaround</span></li>
       </ul>
       <button class="price-quote" type="button" onclick="openQuote('Starter')">Get a quote</button>
     </article>
@@ -397,12 +397,10 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
       <h3>Standard</h3>
       <p class="price-amt">$90</p>
       <ul>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>More finished design</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>For a game that needs a proper logo</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>PNG + one-color version</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>1 color variation</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>About 5–7 days</li>
-        <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg>Project files</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>PNG (SVG if possible)</span></li>
+        <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg><span>Project files</span><span class="sr">Not included</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>2D wordmark</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: About 5–7 days</span></li>
       </ul>
       <button class="price-quote" type="button" onclick="openQuote('Standard')">Get a quote</button>
     </article>
@@ -410,12 +408,10 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
       <h3>Professional</h3>
       <p class="price-amt">$150</p>
       <ul>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>Most detailed design</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>Made to help the project stand out</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>Project files</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>PNG delivery</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>2D wordmark</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg>3–5 days</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>PNG (SVG if possible)</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Project files</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>2D wordmark</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: 3–5 days</span></li>
       </ul>
       <button class="price-quote" type="button" onclick="openQuote('Professional')">Get a quote</button>
     </article>
@@ -505,13 +501,13 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
         <p class="sub">You can change this later, this just helps me scope the project.</p>
         <div class="pkg-pick" role="group" aria-label="Package">
           <button type="button" class="pkg-opt" data-pkg="Starter" onclick="pickPkg('Starter')" aria-pressed="false">
-            <span class="nm">Starter</span><span class="am">$65</span><span class="inc">Simpler design · Faster turnaround · For those wanting a placeholder · PNG delivery</span>
+            <span class="nm">Starter</span><span class="am">$65</span><span class="inc">PNG (SVG if possible) · Faster turnaround</span>
           </button>
           <button type="button" class="pkg-opt" data-pkg="Standard" onclick="pickPkg('Standard')" aria-pressed="true">
-            <span class="nm">Standard</span><span class="am">$90</span><span class="inc">More finished design · For a game that needs a proper logo · PNG + one-color version · 1 color variation · about 5–7 days</span>
+            <span class="nm">Standard</span><span class="am">$90</span><span class="inc">PNG (SVG if possible) · 2D wordmark · About 5–7 days</span>
           </button>
           <button type="button" class="pkg-opt" data-pkg="Professional" onclick="pickPkg('Professional')" aria-pressed="false">
-            <span class="nm">Professional</span><span class="am">$150</span><span class="inc">Most detailed design · Made to help the project stand out · Project files · PNG delivery · 2D wordmark · 3–5 days</span>
+            <span class="nm">Professional</span><span class="am">$150</span><span class="inc">PNG (SVG if possible) · Project files · 2D wordmark · 3–5 days</span>
           </button>
         </div>
       </div>
