@@ -45,21 +45,21 @@
    "name": "Starter logo package",
    "price": "65",
    "priceCurrency": "USD",
-   "description": "PNG (SVG if possible), faster turnaround. Project files and 2D wordmark not included."
+   "description": "PNG (SVG if possible), 3-5 day turnaround. Project files and 2D wordmark not included."
   },
   {
    "@type": "Offer",
    "name": "Standard logo package",
    "price": "90",
    "priceCurrency": "USD",
-   "description": "PNG (SVG if possible), 2D wordmark, about 5-7 day turnaround. Project files not included."
+   "description": "PNG (SVG if possible), 2D wordmark, 5-7 day turnaround. Project files not included."
   },
   {
    "@type": "Offer",
    "name": "Professional logo package",
    "price": "150",
    "priceCurrency": "USD",
-   "description": "PNG (SVG if possible), project files, 2D wordmark, 3-5 day turnaround."
+   "description": "PNG (SVG if possible), project files, 2D wordmark, 7-10 day turnaround."
   }
  ]
 }
@@ -389,7 +389,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>PNG (SVG if possible)</span></li>
         <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg><span>Project files</span><span class="sr">Not included</span></li>
         <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg><span>2D wordmark</span><span class="sr">Not included</span></li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: Faster</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: 3–5 days</span></li>
       </ul>
       <button class="price-quote" type="button" onclick="openQuote('Starter')">Get a quote</button>
     </article>
@@ -400,7 +400,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>PNG (SVG if possible)</span></li>
         <li class="no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2"/></svg><span>Project files</span><span class="sr">Not included</span></li>
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>2D wordmark</span></li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: About 5–7 days</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: 5–7 days</span></li>
       </ul>
       <button class="price-quote" type="button" onclick="openQuote('Standard')">Get a quote</button>
     </article>
@@ -411,7 +411,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>PNG (SVG if possible)</span></li>
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Project files</span></li>
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>2D wordmark</span></li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: 3–5 days</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2"/></svg><span>Turnaround: 7–10 days</span></li>
       </ul>
       <button class="price-quote" type="button" onclick="openQuote('Professional')">Get a quote</button>
     </article>
@@ -501,13 +501,13 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
         <p class="sub">You can change this later, this just helps me scope the project.</p>
         <div class="pkg-pick" role="group" aria-label="Package">
           <button type="button" class="pkg-opt" data-pkg="Starter" onclick="pickPkg('Starter')" aria-pressed="false">
-            <span class="nm">Starter</span><span class="am">$65</span><span class="inc">PNG (SVG if possible) · Faster turnaround</span>
+            <span class="nm">Starter</span><span class="am">$65</span><span class="inc">PNG (SVG if possible) · 3–5 days</span>
           </button>
           <button type="button" class="pkg-opt" data-pkg="Standard" onclick="pickPkg('Standard')" aria-pressed="true">
-            <span class="nm">Standard</span><span class="am">$90</span><span class="inc">PNG (SVG if possible) · 2D wordmark · About 5–7 days</span>
+            <span class="nm">Standard</span><span class="am">$90</span><span class="inc">PNG (SVG if possible) · 2D wordmark · 5–7 days</span>
           </button>
           <button type="button" class="pkg-opt" data-pkg="Professional" onclick="pickPkg('Professional')" aria-pressed="false">
-            <span class="nm">Professional</span><span class="am">$150</span><span class="inc">PNG (SVG if possible) · Project files · 2D wordmark · 3–5 days</span>
+            <span class="nm">Professional</span><span class="am">$150</span><span class="inc">PNG (SVG if possible) · Project files · 2D wordmark · 7–10 days</span>
           </button>
         </div>
       </div>
