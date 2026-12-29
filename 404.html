@@ -10,45 +10,46 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 :root{--paper:#07080A;--ink:#F4F5F7;--ink-soft:#9BA0AA;--line:#1C2026;--surface:#111318;--accent:#4C8DFF;--header-h:95px;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;min-height:var(--header-h);max-width:1320px;width:100%;margin:0 auto;padding:8px 28px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:15px;min-width:0}
 .brand-mark{height:42px;width:auto;flex-shrink:0}
-.brand-name{font-family:'Archivo',system-ui,sans-serif;font-size:16px;font-weight:700;font-stretch:115%;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .brand-name span{color:var(--accent)}
-.navlinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 40px;font-family:'Archivo',system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-left:auto;max-width:100%}
+.navlinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 28px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-left:auto;max-width:100%}
 .navlinks a{color:var(--ink-soft);padding:6px 0;white-space:nowrap}
 .navlinks a:hover{color:var(--ink)}
 header{border-bottom:1px solid var(--line)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 28px}
 .panel{max-width:640px;width:100%}
-.kicker{font-size:14px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-stretch:115%;letter-spacing:-0.02em;line-height:1.05;font-size:clamp(42px,7vw,72px);margin-top:18px}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-weight:800;letter-spacing:-0.03em;line-height:0.96;font-size:clamp(42px,7vw,72px);margin-top:18px}
 .lead{margin-top:18px;font-size:18px;color:var(--ink-soft);max-width:42ch}
 .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:11px 18px;font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:11px 18px;font-size:14px;font-weight:600}
 .btn-primary{background:var(--ink);color:var(--paper)}
 .btn-primary:hover{background:#dfe3ea}
 .btn-ghost{border:1px solid #3a404a;color:var(--ink)}
 .btn-ghost:hover{border-color:var(--ink)}
 footer{padding:32px 0;border-top:1px solid var(--line)}
-.foot-inner{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+.foot-inner{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--ink-soft)}
 .foot-brand{display:flex;align-items:center;gap:8px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:700px){
   :root{--header-h:72px}
   .nav,.foot-inner{padding-left:18px;padding-right:18px}
-  .brand{gap:10px}
-  .brand-mark{height:30px}
-  .brand-name{font-size:12px;letter-spacing:.08em}
-  .navlinks{gap:8px 12px;font-size:12px;letter-spacing:.08em}
+  .brand{gap:8px}
+  .brand-mark{height:28px}
+  .brand-name{font-size:12px;letter-spacing:.02em}
+  .nav{gap:8px}
+  .navlinks{gap:6px 8px;font-size:12px;letter-spacing:.04em}
   main{padding:40px 18px;align-items:flex-start}
   .lead{font-size:17px}
 }
