@@ -2,73 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080A">
+<meta name="color-scheme" content="dark">
 <title>Page not found | Jelann Arts</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400;500&display=swap"></noscript>
 <style>
-:root{--paper:#0C0D0B;--ink:#F5F3EC;--ink-soft:#9C9A90;--line:#2A2B25;--surface:#17181A;--accent:#C6A15B}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow-x:hidden;
-  background-image:radial-gradient(ellipse at 50% 38%,rgba(198,161,91,.14),transparent 62%)}
-main{max-width:640px;width:100%}
-.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:26px}
-/* the "missing logo" frame */
-.frame{position:relative;border:2px dashed var(--line);border-radius:6px;padding:46px 20px 38px;background:var(--surface)}
-.frame::before,.frame::after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--accent)}
-.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
-.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
-.cap{position:absolute;top:12px;left:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-/* chunky game-logo 404 */
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-style:italic;font-size:clamp(88px,22vw,170px);line-height:.9;letter-spacing:-.02em;color:var(--accent);display:flex;justify-content:center;gap:.02em;user-select:none;
-  text-shadow:0 2px 0 #8d6f33,0 4px 0 #7a5f2b,0 6px 0 #684f24,0 8px 0 #563f1d,0 14px 28px rgba(0,0,0,.6)}
-.logo button{display:inline-block;cursor:pointer;transform:skewX(-6deg);transition:transform .25s;background:none;border:0;padding:0 .02em;font:inherit;font-style:inherit;color:inherit;text-shadow:inherit;letter-spacing:inherit;line-height:inherit}
-.logo button:hover{transform:skewX(-6deg) translateY(-8px) rotate(-4deg)}
-.logo .o{color:var(--ink);text-shadow:0 2px 0 #b9b6aa,0 4px 0 #95928a,0 6px 0 #6f6d66,0 8px 0 #4a4944,0 14px 28px rgba(0,0,0,.6)}
-.logo .hit{animation:pop .5s}
-@keyframes pop{30%{transform:skewX(-6deg) scale(1.25) rotate(-8deg)}100%{transform:skewX(-6deg)}}
-.err{margin-top:22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(20px,4vw,28px)}
-.sub{margin-top:12px;color:var(--ink-soft);font-size:16px;line-height:1.6;max-width:44ch;margin-inline:auto}
-.sub b{color:var(--ink);font-weight:500}
-.actions{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:3px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
-.btn-primary{background:var(--accent);color:var(--paper)}
-.btn-primary:hover{transform:translateY(-2px);background:#d8b36b}
-.btn-ghost{border:1px solid var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
-.hint{margin-top:30px;font-size:12px;color:var(--ink-soft);min-height:18px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--paper:#07080A;--ink:#F4F5F7;--ink-soft:#9BA0AA;--line:#1C2026;--surface:#111318;--accent:#4C8DFF;--header-h:95px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;min-height:var(--header-h);max-width:1320px;width:100%;margin:0 auto;padding:8px 28px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:15px;min-width:0}
+.brand-mark{height:42px;width:auto;flex-shrink:0}
+.brand-name{font-family:'Archivo',system-ui,sans-serif;font-size:16px;font-weight:700;font-stretch:115%;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.brand-name span{color:var(--accent)}
+.navlinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 40px;font-family:'Archivo',system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-left:auto;max-width:100%}
+.navlinks a{color:var(--ink-soft);padding:6px 0;white-space:nowrap}
+.navlinks a:hover{color:var(--ink)}
+header{border-bottom:1px solid var(--line)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 28px}
+.panel{max-width:640px;width:100%}
+.kicker{font-size:14px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-stretch:115%;letter-spacing:-0.02em;line-height:1.05;font-size:clamp(42px,7vw,72px);margin-top:18px}
+.lead{margin-top:18px;font-size:18px;color:var(--ink-soft);max-width:42ch}
+.actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:11px 18px;font-size:14px;font-weight:500}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:#dfe3ea}
+.btn-ghost{border:1px solid #3a404a;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+.foot-inner{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+.foot-brand{display:flex;align-items:center;gap:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){
+  :root{--header-h:72px}
+  .nav,.foot-inner{padding-left:18px;padding-right:18px}
+  .brand{gap:10px}
+  .brand-mark{height:30px}
+  .brand-name{font-size:12px;letter-spacing:.08em}
+  .navlinks{gap:8px 12px;font-size:12px;letter-spacing:.08em}
+  main{padding:40px 18px;align-items:flex-start}
+  .lead{font-size:17px}
+}
+@media(max-width:360px){.brand-name{display:none}}
 </style>
 </head>
 <body>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Jelann Arts, back to home">
+      <svg class="brand-mark" viewBox="0 0 45.3 39.7" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M33.9 6.8L32.6 7.2L32.1 7.8L29.7 9.1L26.6 12.2L25.2 14.9L24.6 15.5L24.4 16.7L23.6 17.8L23.3 19.3L22.5 20.3L22.3 21.6L21.6 22.3L21.2 23.8L20.7 24.3L19.2 27.5L17.6 29.7L17.3 30.7L16.5 31.3L14.2 34.7L13.6 35.1L13.3 35.7L10.7 38.4L10.5 38.9L9.7 39.4L9.8 39.7L10.3 39.7L11.1 39.1L12.2 38.8L12.9 38.1L14.0 37.8L14.7 37.0L16.0 36.8L16.5 36.1L17.7 35.8L18.6 35.0L19.7 34.6L22.1 32.5L24.0 30.1L26.0 28.7L26.7 27.9L28.8 26.8L29.6 26.1L32.3 24.9L33.1 25.0L34.1 26.4L34.4 30.9L34.7 31.7L39.1 34.0L39.7 34.6L41.1 35.1L41.8 35.8L44.0 37.0L44.6 37.9L45.3 37.8L45.3 37.2L44.6 36.4L44.2 35.0L43.5 34.2L43.3 33.2L42.3 31.7L42.1 30.6L41.5 30.0L41.1 28.6L40.5 27.9L40.2 26.8L39.4 25.6L39.2 24.7L38.4 23.4L38.2 22.3L37.4 21.3L37.3 20.3L36.4 19.0L36.2 17.5L35.3 16.6L35.2 15.2L34.4 14.0L34.1 12.3L33.3 10.6L33.4 8.8L34.1 7.7ZM29.9 16.5L30.3 17.0L30.5 18.5L31.2 19.6L32.1 22.5L31.6 22.9L29.0 23.0L27.6 24.0L25.8 24.0L25.4 23.3L26.1 22.3L26.5 20.9L27.1 20.2L27.4 19.0L28.1 18.2L28.4 17.1L28.9 16.7ZM29.1 0.0L28.2 0.1L26.9 0.9L25.4 1.1L24.2 1.9L22.7 2.0L21.4 2.9L19.7 3.1L18.8 3.8L16.8 4.2L16.0 4.8L14.0 5.2L13.1 5.8L11.6 6.1L9.6 7.3L9.7 7.7L10.9 8.1L12.0 9.0L12.5 9.9L13.5 10.8L14.3 10.8L15.6 10.0L17.1 9.8L17.8 9.0L18.4 8.8L19.2 9.0L19.3 9.9L18.7 11.0L18.4 12.8L17.5 14.8L17.3 16.5L16.5 17.5L16.3 19.5L15.5 20.4L15.2 22.2L14.5 23.0L14.2 23.9L13.6 24.5L13.2 25.4L10.3 27.9L9.7 27.9L9.3 27.5L9.1 26.6L8.4 25.7L8.4 24.4L9.1 23.6L9.3 22.6L9.3 21.0L9.1 20.7L7.6 21.2L7.0 21.9L4.8 23.0L4.0 23.9L3.0 24.1L2.5 24.5L1.9 25.6L3.3 27.2L3.3 29.0L2.6 30.1L2.3 32.5L1.5 33.6L1.2 35.2L0.4 36.3L0.0 37.4L0.1 37.7L1.0 37.8L1.7 37.0L3.0 36.8L3.7 36.0L4.8 35.8L5.7 35.0L6.8 34.7L7.4 34.1L10.3 32.7L10.8 32.1L11.9 31.7L13.0 30.9L16.2 27.7L18.3 23.7L19.5 19.9L20.1 19.0L20.4 17.5L21.2 16.4L21.4 14.8L22.2 13.7L22.3 12.4L23.2 11.0L23.4 9.4L24.1 8.6L24.5 6.7L25.2 5.8L25.4 5.0L26.4 3.3L28.5 1.0L29.3 0.6Z"/></svg>
+      <span class="brand-name">Jelann <span>Arts</span></span>
+    </a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/#work">Portfolio</a>
+    </div>
+  </nav>
+</header>
 <main>
-  <div class="tag">Jelann Arts</div>
-  <div class="frame">
-    <div class="cap">Logo not found</div>
-    <div class="logo" id="logo" role="group" aria-label="Error 404"><button type="button">4</button><button type="button" class="o">0</button><button type="button">4</button></div>
+  <div class="panel">
+    <p class="kicker">Page not found</p>
+    <h1>This page isn’t here.</h1>
+    <p class="lead">The link may be old, or the page may have moved. The logos are still on the homepage.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Back to home</a>
+      <a class="btn btn-ghost" href="/#work">Portfolio</a>
+    </div>
   </div>
-  <h1 class="err">This level doesn't exist.</h1>
-  <p class="sub">The page you were after is missing, moved, or never made it past the concept stage. <b>The good news:</b> the logos are all still here.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="/">Back to home</a>
-    <a class="btn btn-ghost" href="/#work">See the work</a>
-  </div>
-  <p class="hint" id="hint" aria-live="polite">Psst. Try clicking the logo.</p>
 </main>
-<script>
-(function(){
-  var spans=document.querySelectorAll('#logo button'),hint=document.getElementById('hint'),n=0;
-  var lines=['Nice. Still a 404.','Revision 1 requested.','Revision 2 requested.','That was your last included revision.','A new direction needs a new quote.'];
-  spans.forEach(function(s){s.addEventListener('click',function(){
-    s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');
-    hint.textContent=lines[Math.min(n++,lines.length-1)];
-  });});
-})();
-</script>
+<footer>
+  <div class="foot-inner">
+    <span class="foot-brand">
+      <svg class="brand-mark" style="height:18px" viewBox="0 0 45.3 39.7" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M33.9 6.8L32.6 7.2L32.1 7.8L29.7 9.1L26.6 12.2L25.2 14.9L24.6 15.5L24.4 16.7L23.6 17.8L23.3 19.3L22.5 20.3L22.3 21.6L21.6 22.3L21.2 23.8L20.7 24.3L19.2 27.5L17.6 29.7L17.3 30.7L16.5 31.3L14.2 34.7L13.6 35.1L13.3 35.7L10.7 38.4L10.5 38.9L9.7 39.4L9.8 39.7L10.3 39.7L11.1 39.1L12.2 38.8L12.9 38.1L14.0 37.8L14.7 37.0L16.0 36.8L16.5 36.1L17.7 35.8L18.6 35.0L19.7 34.6L22.1 32.5L24.0 30.1L26.0 28.7L26.7 27.9L28.8 26.8L29.6 26.1L32.3 24.9L33.1 25.0L34.1 26.4L34.4 30.9L34.7 31.7L39.1 34.0L39.7 34.6L41.1 35.1L41.8 35.8L44.0 37.0L44.6 37.9L45.3 37.8L45.3 37.2L44.6 36.4L44.2 35.0L43.5 34.2L43.3 33.2L42.3 31.7L42.1 30.6L41.5 30.0L41.1 28.6L40.5 27.9L40.2 26.8L39.4 25.6L39.2 24.7L38.4 23.4L38.2 22.3L37.4 21.3L37.3 20.3L36.4 19.0L36.2 17.5L35.3 16.6L35.2 15.2L34.4 14.0L34.1 12.3L33.3 10.6L33.4 8.8L34.1 7.7ZM29.9 16.5L30.3 17.0L30.5 18.5L31.2 19.6L32.1 22.5L31.6 22.9L29.0 23.0L27.6 24.0L25.8 24.0L25.4 23.3L26.1 22.3L26.5 20.9L27.1 20.2L27.4 19.0L28.1 18.2L28.4 17.1L28.9 16.7ZM29.1 0.0L28.2 0.1L26.9 0.9L25.4 1.1L24.2 1.9L22.7 2.0L21.4 2.9L19.7 3.1L18.8 3.8L16.8 4.2L16.0 4.8L14.0 5.2L13.1 5.8L11.6 6.1L9.6 7.3L9.7 7.7L10.9 8.1L12.0 9.0L12.5 9.9L13.5 10.8L14.3 10.8L15.6 10.0L17.1 9.8L17.8 9.0L18.4 8.8L19.2 9.0L19.3 9.9L18.7 11.0L18.4 12.8L17.5 14.8L17.3 16.5L16.5 17.5L16.3 19.5L15.5 20.4L15.2 22.2L14.5 23.0L14.2 23.9L13.6 24.5L13.2 25.4L10.3 27.9L9.7 27.9L9.3 27.5L9.1 26.6L8.4 25.7L8.4 24.4L9.1 23.6L9.3 22.6L9.3 21.0L9.1 20.7L7.6 21.2L7.0 21.9L4.8 23.0L4.0 23.9L3.0 24.1L2.5 24.5L1.9 25.6L3.3 27.2L3.3 29.0L2.6 30.1L2.3 32.5L1.5 33.6L1.2 35.2L0.4 36.3L0.0 37.4L0.1 37.7L1.0 37.8L1.7 37.0L3.0 36.8L3.7 36.0L4.8 35.8L5.7 35.0L6.8 34.7L7.4 34.1L10.3 32.7L10.8 32.1L11.9 31.7L13.0 30.9L16.2 27.7L18.3 23.7L19.5 19.9L20.1 19.0L20.4 17.5L21.2 16.4L21.4 14.8L22.2 13.7L22.3 12.4L23.2 11.0L23.4 9.4L24.1 8.6L24.5 6.7L25.2 5.8L25.4 5.0L26.4 3.3L28.5 1.0L29.3 0.6Z"/></svg>
+      <span>© 2026 Jelann Arts. All rights reserved.</span>
+    </span>
+  </div>
+</footer>
 </body>
 </html>
