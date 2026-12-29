@@ -197,7 +197,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 .cd-row img{max-width:100%;max-height:100%;object-fit:contain}
 
 .qw{max-width:520px}
-.qw.qw-options-open{max-width:860px}
+.qw.qw-options-open{max-width:920px}
 .qw-inner{padding:6px 28px 28px}
 .qw-steps{display:flex;gap:6px;margin-top:6px;margin-bottom:22px}
 .qw-steps span{height:3px;flex:1;background:var(--line);border-radius:2px}
@@ -206,9 +206,22 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 .qw p.sub{color:var(--ink-soft);font-size:14px;margin-top:6px}
 .qw-step{display:none}
 .qw-step.active{display:block}
-#step3.active{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}
-.qw-live{position:sticky;top:56px}
-.qw-live .qsummary{margin-top:0}
+#step3.active{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;align-items:stretch}
+.qw.qw-options-open .qw-steps{width:calc(100% - 336px)}
+.qw-options{padding-right:36px}
+.qw-live{align-self:stretch;padding:4px 0 8px 36px;border-left:1px solid var(--line)}
+.qw-live-stick{position:sticky;top:56px}
+.qw-live-kicker{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+.qw-live-item{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.qw-live-item strong{display:block;font-size:15px;font-weight:600}
+.qw-live-item span{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.qw-live-item b{font-size:15px;font-weight:600}
+.qw-live .qrow{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:14px;color:var(--ink-soft)}
+.qw-live-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.qw-live-total b{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.03em}
+#step3 .toggle-row,#step3 .rev-stepper{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:16px 0;margin-top:0}
+#step3 .field{margin-top:18px}
+.opt-note{font-size:13px;color:var(--ink-soft);margin-top:18px;max-width:46ch}
 .field{margin-top:16px}
 .field label{font-size:12px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:14px;background:var(--surface);color:var(--ink)}
@@ -291,6 +304,17 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .price-card{display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;padding:26px 0}
   .price-card + .price-card{padding-left:0;border-left:0;border-top:1px solid #2A3038}
   .price-amt{font-size:48px}
+  .qw.qw-options-open{max-width:520px}
+  #step3.active{display:flex;flex-direction:column}
+  .qw-options{padding-right:0}
+  .qw.qw-options-open .qw-steps{width:100%}
+  .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding:0 0 12px;border-left:0;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .qw-live-stick{position:static}
+  .qw-live-kicker,.qw-live .qdisclaimer{display:none}
+  .qw-live-item{padding-bottom:8px;margin-bottom:4px}
+  .qw-live .qrow{padding:4px 0;font-size:13px}
+  .qw-live-total{margin-top:8px;padding-top:10px}
+  .qw-live-total b{font-size:24px}
 }
 @media(max-width:700px){
   :root{--header-h:72px}
@@ -319,8 +343,15 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .pkg-pick{flex-direction:column}
   .qw.qw-options-open{max-width:520px}
   #step3.active{display:flex;flex-direction:column}
-  .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding-bottom:8px}
-  .qw-live .qsummary{margin-top:0}
+  .qw-options{padding-right:0}
+  .qw.qw-options-open .qw-steps{width:100%}
+  .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding:0 0 12px;border-left:0;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .qw-live-stick{position:static}
+  .qw-live-kicker,.qw-live .qdisclaimer{display:none}
+  .qw-live-item{padding-bottom:8px;margin-bottom:4px}
+  .qw-live .qrow{padding:4px 0;font-size:13px}
+  .qw-live-total{margin-top:8px;padding-top:10px}
+  .qw-live-total b{font-size:24px}
   .terms-modal{max-width:100%;width:100%;height:100%;max-height:100%;border-radius:0}
   .terms-head,.terms-body{padding-left:20px;padding-right:20px}
   .viewer{height:48vh;min-height:280px}
@@ -532,11 +563,11 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
           <h2>Options</h2>
           <p class="sub" id="includedRevNote"></p>
           <div class="toggle-row">
-            <div><strong>Need it sooner?</strong><span>Rush orders are available for an additional 25%</span></div>
+            <div><strong>Rush order</strong><span>Faster delivery for an additional 25%</span></div>
             <button type="button" class="switch" id="rushSwitch" onclick="toggleRush()" role="switch" aria-checked="false" aria-label="Rush order"><span class="dot"></span></button>
           </div>
           <div class="rev-stepper">
-            <div><strong style="font-size:14px">Additional revisions</strong><div style="font-size:12px;color:var(--ink-soft);margin-top:2px">Each extra revision: +10% of the package price</div></div>
+            <div><strong>Additional revisions</strong><div style="font-size:12px;color:var(--ink-soft);margin-top:2px">Each extra revision is +10% of the package price</div></div>
             <div class="rs-btns">
               <button type="button" onclick="changeRevisions(-1)" aria-label="Decrease">−</button>
               <span class="rs-count" id="revCount" aria-live="polite">0</span>
@@ -545,16 +576,15 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
           </div>
           <div class="field"><label for="deadline">Desired deadline (optional)</label><input id="deadline" placeholder="e.g. within 2 weeks"></div>
           <div class="field"><label for="notes">Additional notes (optional)</label><textarea id="notes" placeholder="Anything else I should know"></textarea></div>
-
-          <div class="callout">
-            <div class="callout-tag">IMPORTANT</div>
-            <p>Revisions refine the logo from your original brief. A new concept or direction, or work outside the original scope, may need a separate quote.</p>
-          </div>
+          <p class="opt-note">Revisions refine the logo from your original brief. A new concept or direction, or work outside the original scope, may need a separate quote.</p>
         </div>
 
         <aside class="qw-live" aria-live="polite">
-          <div class="qsummary" id="liveSummary"></div>
-          <div class="qdisclaimer">Estimated total. Final pricing may vary depending on project requirements.</div>
+          <div class="qw-live-stick">
+            <div class="qw-live-kicker">Order summary</div>
+            <div id="liveSummary"></div>
+            <div class="qdisclaimer">Estimated total. Final pricing may vary depending on project requirements.</div>
+          </div>
         </aside>
       </div>
 
@@ -910,11 +940,23 @@ function changeRevisions(delta){
   document.getElementById('revCount').textContent = extraRevisions;
   renderLiveSummary();
 }
+function liveSummaryHTML(pkgName, rushOn, extraRevisions){
+  const q = calculateQuote(pkgName, rushOn, extraRevisions);
+  let rows = `<div class="qw-live-item"><div><strong>${pkgName||'Standard'}</strong><span>Logo package</span></div><b>${money(q.base)}</b></div>`;
+  if(rushOn){
+    rows += `<div class="qrow"><span>Rush order</span><span>${money(q.rushFee)}</span></div>`;
+  }
+  if(extraRevisions > 0){
+    rows += `<div class="qrow"><span>${extraRevisions} extra revision${extraRevisions>1?'s':''}</span><span>${money(q.revisionFee)}</span></div>`;
+  }
+  rows += `<div class="qw-live-total"><span>Estimated total</span><b>${money(q.total)}</b></div>`;
+  return rows;
+}
 function renderLiveSummary(){
   const note = document.getElementById('includedRevNote');
-  if(note) note.textContent = 'You can add extra revisions below. Each additional revision is billed at 10% of the package price.';
+  if(note) note.textContent = 'Add rush delivery or extra revisions. The total updates as you go.';
   const live = document.getElementById('liveSummary');
-  if(live) live.innerHTML = summaryHTML(chosenPkg, rush, extraRevisions);
+  if(live) live.innerHTML = liveSummaryHTML(chosenPkg, rush, extraRevisions);
 }
 
 function updateSteps(){
