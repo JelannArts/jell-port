@@ -207,7 +207,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 .qw p.sub{color:var(--ink-soft);font-size:14px;margin-top:6px}
 .qw-step{display:none}
 .qw-step.active{display:block}
-#step3.active{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;align-items:stretch}
+#step3.active,#step4.active{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;align-items:stretch}
 .qw.qw-options-open .qw-steps{width:calc(100% - 336px)}
 .qw-options{padding-right:36px}
 .qw-live{align-self:stretch;padding:4px 0 8px 36px;border-left:1px solid var(--line)}
@@ -245,11 +245,6 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 .callout{border-left:3px solid var(--accent);background:rgba(76,141,255,.12);padding:14px 16px;margin-top:20px}
 .callout-tag{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
 .callout p{font-size:13px;color:var(--ink);margin-top:6px}
-.qsummary{border:1px solid var(--line);border-radius:3px;background:var(--paper);padding:16px 18px;margin-top:20px}
-.qsummary .qrow{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:var(--ink-soft);gap:12px}
-.qsummary .qrow.total{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:500;color:var(--ink);font-size:15px}
-.qsummary .qrow .lbl{display:flex;flex-direction:column}
-.qsummary .qrow .lbl small{font-size:11px;color:var(--ink-soft);font-weight:400}
 .qdisclaimer{font-size:11px;color:var(--ink-soft);margin-top:10px}
 .pay-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
 .pay-opt{border:1px solid var(--line);border-radius:3px;padding:14px 8px;cursor:pointer;appearance:none;font:inherit;text-align:center;color:var(--ink);background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -257,12 +252,10 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 .pay-opt .nm{font-weight:500;font-size:13px}
 .pay-opt.sel{border-color:var(--accent)}
 .pay-hint{font-size:12px;color:var(--ink-soft);margin-top:8px}
-.mini-reminder{font-size:12px;color:var(--ink-soft);border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin-top:20px}
 .agree-row{margin-top:16px}
 .agree-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-soft);cursor:pointer}
 .agree-check input{margin-top:2px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0}
 .agree-check a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:2px}
-.review-box{border:1px solid var(--line);border-radius:3px;padding:16px;font-size:13px;color:var(--ink-soft);margin-top:16px;white-space:pre-line}
 .qw-nav{display:flex;justify-content:space-between;margin-top:26px;gap:12px}
 .discord-cta{margin-top:20px;background:var(--accent);color:var(--paper);border:none;border-radius:4px;padding:14px;width:100%;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .discord-cta:hover{background:#6FA3FF}
@@ -272,7 +265,8 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 .confirm-screen.show{display:block}
 .confirm-check{width:44px;height:44px;border-radius:50%;background:rgba(76,141,255,.16);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .confirm-screen h2{font-size:24px}
-.confirm-screen .qsummary{text-align:left;margin-top:18px}
+.confirm-screen .qw-live{margin-top:18px;padding:0;border:0;text-align:left}
+.confirm-screen .qw-live-kicker{display:block}
 .confirm-note{font-size:12px;color:var(--ink-soft);margin-top:14px}
 .discord-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin-top:18px;text-align:left;flex-wrap:wrap}
 .discord-row-label{display:flex;align-items:center;gap:8px;font-size:13px}
@@ -306,12 +300,12 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .price-card + .price-card{padding-left:0;border-left:0;border-top:1px solid #2A3038}
   .price-amt{font-size:48px}
   .qw.qw-options-open{max-width:520px}
-  #step3.active{display:flex;flex-direction:column}
+  #step3.active,#step4.active{display:flex;flex-direction:column}
   .qw-options{padding-right:0}
   .qw.qw-options-open .qw-steps{width:100%}
-  .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding:0 0 12px;border-left:0;border-bottom:1px solid var(--line);margin-bottom:8px}
-  .qw-live-stick{position:static}
-  .qw-live-kicker,.qw-live .qdisclaimer{display:none}
+  #step3 .qw-live,#step4 .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding:0 0 12px;border-left:0;border-bottom:1px solid var(--line);margin-bottom:8px}
+  #step3 .qw-live-stick,#step4 .qw-live-stick{position:static}
+  #step3 .qw-live-kicker,#step4 .qw-live-kicker,#step3 .qw-live .qdisclaimer,#step4 .qw-live .qdisclaimer{display:none}
   .qw-live-item{padding-bottom:8px;margin-bottom:4px}
   .qw-live .qrow{padding:4px 0;font-size:13px}
   .qw-live-total{margin-top:8px;padding-top:10px}
@@ -344,12 +338,12 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   .cd-grid{grid-template-columns:1fr;gap:12px}
   .pkg-pick{flex-direction:column}
   .qw.qw-options-open{max-width:520px}
-  #step3.active{display:flex;flex-direction:column}
+  #step3.active,#step4.active{display:flex;flex-direction:column}
   .qw-options{padding-right:0}
   .qw.qw-options-open .qw-steps{width:100%}
-  .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding:0 0 12px;border-left:0;border-bottom:1px solid var(--line);margin-bottom:8px}
-  .qw-live-stick{position:static}
-  .qw-live-kicker,.qw-live .qdisclaimer{display:none}
+  #step3 .qw-live,#step4 .qw-live{order:-1;position:sticky;top:52px;background:var(--surface);z-index:2;padding:0 0 12px;border-left:0;border-bottom:1px solid var(--line);margin-bottom:8px}
+  #step3 .qw-live-stick,#step4 .qw-live-stick{position:static}
+  #step3 .qw-live-kicker,#step4 .qw-live-kicker,#step3 .qw-live .qdisclaimer,#step4 .qw-live .qdisclaimer{display:none}
   .qw-live-item{padding-bottom:8px;margin-bottom:4px}
   .qw-live .qrow{padding:4px 0;font-size:13px}
   .qw-live-total{margin-top:8px;padding-top:10px}
@@ -591,7 +585,9 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
       </div>
 
       <div class="qw-step" id="step4">
+        <div class="qw-options">
         <h2>How to reach you</h2>
+        <p class="sub">Discord is how I send the quote. Payment details come after that.</p>
         <div class="field"><label for="cName">Name / username</label><input id="cName" autocomplete="name" placeholder="Your name or username"></div>
         <div class="field"><label for="cDiscord">Discord username (so I can DM you)</label><input id="cDiscord" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="username" aria-describedby="discordHint" required><div id="discordHint" role="alert" style="display:none;font-size:12px;color:var(--accent);margin-top:6px"></div></div>
         <input type="text" id="cWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:0;height:0;opacity:0">
@@ -617,10 +613,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
           </div>
           <div class="pay-hint">Pick how you'd like to pay. Payment details are shared once your quote is confirmed.</div>
         </div>
-        <div class="qsummary" id="finalSummary"></div>
-        <div class="qdisclaimer">Estimated total. Final pricing may vary depending on project requirements.</div>
-
-        <div class="mini-reminder">Revision reminder: revisions apply only to the work created for this project. A different concept, new design, or work outside the original scope is a new project and may require a new quote.</div>
+        <p class="opt-note">Revisions apply only to the work created for this project. A different concept, new design, or work outside the original scope is a new project and may require a new quote.</p>
 
         <div class="field" id="tsField" style="display:none"><div id="tsWidget"></div><div id="tsHint" role="alert" style="display:none;font-size:12px;color:var(--accent);margin-top:6px"></div></div>
         <div class="agree-row">
@@ -629,8 +622,15 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
             <span>I have read and agree to the <a href="#termsOverlay" onclick="openTerms(event)">Terms of Service</a> and have read the <a href="#privacyOverlay" onclick="openPrivacy(event)">Privacy Policy</a>.</span>
           </label>
         </div>
+        </div>
 
-        <div class="review-box" id="reviewBox"></div>
+        <aside class="qw-live" aria-live="polite">
+          <div class="qw-live-stick">
+            <div class="qw-live-kicker">Order summary</div>
+            <div id="finalSummary"></div>
+            <div class="qdisclaimer">Estimated total. Final pricing may vary depending on project requirements.</div>
+          </div>
+        </aside>
       </div>
 
       <div class="qw-nav" id="qwNav">
@@ -651,7 +651,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
         </div>
         <h2 id="confirmTitle">Quote Request Ready</h2>
         <p id="confirmMsg" style="margin-top:10px;color:var(--ink-soft);font-size:14px"></p>
-        <div class="qsummary" id="confirmSummary"></div>
+        <div class="qw-live" id="confirmSummary"></div>
         <p class="confirm-note">By submitting this request, you confirm that you have read and agreed to the Terms of Service.</p>
         <div class="discord-row">
           <div class="discord-row-label">
@@ -892,24 +892,6 @@ function calculateQuote(pkgName, rushOn, extraRevisions){
   const total = base + rushFee + revisionFee;
   return { base, rushFee, revisionFee, total };
 }
-function summaryHTML(pkgName, rushOn, extraRevisions){
-  const q = calculateQuote(pkgName, rushOn, extraRevisions);
-  let rows = `<div class="qrow" style="border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px"><span class="lbl" style="font-weight:500;color:var(--ink);letter-spacing:.03em;font-size:11px">YOUR PROJECT</span><span></span></div>`;
-  rows += `<div class="qrow"><span class="lbl">Package<small>${pkgName||'Standard'}</small></span><span></span></div>`;
-  rows += `<div class="qrow"><span class="lbl">Base price</span><span>${money(q.base)}</span></div>`;
-  if(rushOn){
-    rows += `<div class="qrow"><span class="lbl">Rush order<small>+25% of base</small></span><span>+${money(q.rushFee)}</span></div>`;
-  }
-  if(extraRevisions > 0){
-    rows += `<div class="qrow"><span class="lbl">${extraRevisions} additional revision${extraRevisions>1?'s':''}<small>+10% of base, each</small></span><span>+${money(q.revisionFee)}</span></div>`;
-  }
-  if(payMethod){
-    rows += `<div class="qrow"><span class="lbl">Payment method</span><span>${payMethod}</span></div>`;
-  }
-  rows += `<div class="qrow total"><span>Estimated total</span><span>${money(q.total)}</span></div>`;
-  return rows;
-}
-
 const quoteOverlay=document.getElementById('quoteOverlay');
 let step=1, chosenPkg='Standard', rush=false, extraRevisions=0, payMethod='';
 
@@ -942,7 +924,7 @@ function changeRevisions(delta){
   document.getElementById('revCount').textContent = extraRevisions;
   renderLiveSummary();
 }
-function liveSummaryHTML(pkgName, rushOn, extraRevisions){
+function liveSummaryHTML(pkgName, rushOn, extraRevisions, payment){
   const q = calculateQuote(pkgName, rushOn, extraRevisions);
   let rows = `<div class="qw-live-item"><div><strong>${pkgName||'Standard'}</strong><span>Logo package</span></div><b>${money(q.base)}</b></div>`;
   if(rushOn){
@@ -950,6 +932,9 @@ function liveSummaryHTML(pkgName, rushOn, extraRevisions){
   }
   if(extraRevisions > 0){
     rows += `<div class="qrow"><span>${extraRevisions} extra revision${extraRevisions>1?'s':''}</span><span>${money(q.revisionFee)}</span></div>`;
+  }
+  if(payment){
+    rows += `<div class="qrow"><span>Payment method</span><span>${payment}</span></div>`;
   }
   rows += `<div class="qw-live-total"><span>Estimated total</span><b>${money(q.total)}</b></div>`;
   return rows;
@@ -964,7 +949,7 @@ function renderLiveSummary(){
 function updateSteps(){
   document.getElementById('confirmScreen').classList.remove('show');
   document.getElementById('qwNav').style.display='flex';
-  const sp=document.querySelector('.qw-steps'); sp.setAttribute('aria-valuenow',step); sp.setAttribute('aria-valuetext','Step '+step+' of 4');
+  const sp=document.querySelector('.qw-steps'); sp.style.display='flex'; sp.setAttribute('aria-valuenow',step); sp.setAttribute('aria-valuetext','Step '+step+' of 4');
   for(let n=1;n<=4;n++){
     document.getElementById('s'+n).classList.toggle('done',n<=step);
     document.getElementById('step'+n).classList.toggle('active',n===step);
@@ -972,9 +957,12 @@ function updateSteps(){
   document.getElementById('backBtn').style.visibility = step===1?'hidden':'visible';
   document.getElementById('nextBtn').style.display = step===4?'none':'inline-flex';
   document.getElementById('finalCta').style.display = step===4?'block':'none';
-  document.querySelector('.qw').classList.toggle('qw-options-open', step===3);
+  document.querySelector('.qw').classList.toggle('qw-options-open', step===3 || step===4);
+  document.querySelectorAll('.qw-step').forEach(el=>{ el.hidden = false; });
   if(step===3) renderLiveSummary();
   if(step===4){ buildReview(); loadTurnstile(); }
+  const modal = document.querySelector('#quoteOverlay .modal');
+  if(modal) modal.scrollTop = 0;
 }
 function nextStep(){
   if(step===1 && !chosenPkg){ pickPkg('Standard'); }
@@ -1001,32 +989,7 @@ function onAgreeChange(){
 
 function buildReview(){
   document.getElementById('finalSummary').innerHTML =
-    summaryHTML(chosenPkg, rush, extraRevisions);
-
-  const idea = document.getElementById('idea')?.value || '-';
-  const refs = document.getElementById('refs')?.value || '-';
-  const deadline = document.getElementById('deadline')?.value || '-';
-  const notes = document.getElementById('notes')?.value || '-';
-  const name = document.getElementById('cName')?.value || '-';
-  const discord = document.getElementById('cDiscord')?.value || '-';
-  const email = document.getElementById('cEmail')?.value || '-';
-
-  const q = calculateQuote(chosenPkg, rush, extraRevisions);
-
-  const text = `Package: ${chosenPkg || 'Standard'} (${money(q.base)})
-Rush order: ${rush ? 'Yes (+' + money(q.rushFee) + ')' : 'No'}
-Additional revisions: ${extraRevisions}${extraRevisions > 0 ? ' (+' + money(q.revisionFee) + ')' : ''}
-Estimated total: ${money(q.total)}
-Payment method: ${payMethod || '-'}
-Idea: ${idea}
-References: ${refs}
-Deadline: ${deadline}
-Notes: ${notes}
-Name: ${name}
-Discord: ${discord}
-Email: ${email}`;
-
-  document.getElementById('reviewBox').textContent = text;
+    liveSummaryHTML(chosenPkg, rush, extraRevisions, payMethod);
 }
 
 /* ---- Quote sending: posts the request to a Cloudflare Worker that forwards it to Discord ---- */
@@ -1071,7 +1034,12 @@ function collectQuote(){
 }
 
 function showConfirm(sent){
-  document.getElementById('confirmSummary').innerHTML = summaryHTML(chosenPkg, rush, extraRevisions);
+  document.getElementById('confirmSummary').innerHTML =
+    `<div class="qw-live-kicker">Order summary</div>` +
+    liveSummaryHTML(chosenPkg, rush, extraRevisions, payMethod);
+  document.querySelector('.qw').classList.remove('qw-options-open');
+  document.querySelectorAll('.qw-step').forEach(el=>{ el.hidden = true; el.classList.remove('active'); });
+  document.querySelector('.qw-steps').style.display = 'none';
   document.getElementById('confirmTitle').textContent = sent ? 'Quote Request Sent' : 'Quote Request Ready';
   document.getElementById('confirmMsg').textContent = sent
     ? "Thanks! I'll review your request and DM you on Discord from jelann_arts. If you don't see it, check your message requests."
@@ -1080,6 +1048,8 @@ function showConfirm(sent){
   document.getElementById('qwNav').style.display = 'none';
   document.getElementById('finalCta').style.display = 'none';
   document.getElementById('confirmScreen').classList.add('show');
+  const modal = document.querySelector('#quoteOverlay .modal');
+  if(modal) modal.scrollTop = 0;
   announce(sent ? 'Quote request sent' : 'Automatic sending failed. Please DM me on Discord.');
 }
 
